@@ -2,6 +2,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\StudentDashboardController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -23,3 +24,7 @@ Route::post('/login', [LoginController::class, 'login'])
 // Logout.
 Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
+// Student Dashboard - only logged-in users can access
+Route::get('/student/dashboard', [StudentDashboardController::class, 'index'])
+    ->middleware('auth')
+    ->name('student.dashboard');
