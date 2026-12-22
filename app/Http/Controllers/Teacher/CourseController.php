@@ -12,9 +12,10 @@ class CourseController extends Controller
     // Display courses created by the logged-in teacher
     public function index()
     {
-        $courses = Course::where('teacher_id', Auth::id())
-            ->latest()
-            ->get();
+        $courses = Course::withCount('enrollments')
+        ->where('teacher_id', Auth::id())
+        ->latest()
+        ->get();
 
         return view('teacher.courses.index', compact('courses'));
     }
@@ -61,6 +62,45 @@ class CourseController extends Controller
             ->with('success', 'Course published successfully!');
     }
 
+            // Display students enrolled in a course
+        public function students($id)
+        {
+            $course = Course::where('teacher_id', Auth::id())
+                ->with('enrollments.student')
+                ->findOrFail($id);
+
+            return view('teacher.courses.students', compact('course'));
+        }
+
+                // Show the course editing form
+        public function edit($id)
+        {
+            $course = Course::where('teacher_id', Auth::id())
+                ->findOrFail($id);
+
+            return view('teacher.courses.edit', compact('course'));
+        }
+
+                // Update an existing course
+        public function update(Request $request, $id)
+        {
+            $course = Course::where('teacher_id', Auth::id())
+                ->findOrFail($id);
+
+            $validated = $request->validate([
+                'title' => ['required', 'string', 'max:255'],
+                'description' => ['nullable', 'string', 'max:1000'],
+            ]);
+
+            $course->update([
+                'title' => $validated['title'],
+                'description' => $validated['description'] ?? null,
+            ]);
+
+            return redirect()
+                ->route('teacher.courses.index')
+                ->with('success', 'Course updated successfully!');
+        }
      
       }
 

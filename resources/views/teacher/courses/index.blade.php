@@ -82,9 +82,21 @@
                         {{ $course->description ?? 'No description provided.' }}
                     </p>
 
-         <p class="status">
-    {{ $course->is_published ? 'Published' : 'Draft' }}
-</p>
+                <p class="status">
+                     {{ $course->is_published ? 'Published' : 'Draft' }}
+                </p>
+
+                <p>
+                     Enrolled Students: {{ $course->enrollments_count }}
+                </p>
+
+                <a href="{{ route('teacher.courses.students', $course->id) }}">
+                    View Students
+                </a>
+
+                <a href="{{ route('teacher.courses.edit', $course->id) }}">
+                    Edit Course
+                </a>
 
         @if (!$course->is_published)
             <form action="{{ route('teacher.courses.publish', $course->id) }}" method="POST">

@@ -6,6 +6,7 @@ use App\Http\Controllers\StudentDashboardController;
 use App\Http\Controllers\Teacher\CourseController;
 use App\Http\Controllers\Student\CourseController as StudentCourseController;
 use App\Http\Controllers\Student\EnrollmentController;
+use App\Http\Controllers\Teacher\TeacherDashboardController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -45,7 +46,7 @@ Route::post('/student/courses/{courseId}/enroll', [EnrollmentController::class, 
 Route::get('/student/my-courses', [EnrollmentController::class, 'index'])
     ->middleware('auth')
     ->name('student.enrollments.index');
-    
+
 // Teacher Course Management - teachers only
 Route::middleware(['auth', 'teacher'])->group(function () {
 
@@ -60,4 +61,18 @@ Route::middleware(['auth', 'teacher'])->group(function () {
      
     Route::post('/teacher/courses/{id}/publish', [CourseController::class, 'publish'])
         ->name('teacher.courses.publish');
+    
+    Route::get('/teacher/dashboard', [TeacherDashboardController::class, 'index'])
+    ->name('teacher.dashboard');
+
+    Route::get('/teacher/courses/{id}/students', [CourseController::class, 'students'])
+    ->name('teacher.courses.students');
+
+    // Show edit course form
+    Route::get('/teacher/courses/{id}/edit', [CourseController::class, 'edit'])
+    ->name('teacher.courses.edit');
+
+    // Save course updates
+    Route::put('/teacher/courses/{id}', [CourseController::class, 'update'])
+    ->name('teacher.courses.update');
 });
