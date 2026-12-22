@@ -29,7 +29,15 @@ class LoginController extends Controller
             // Regenerate session for security.
             $request->session()->regenerate();
 
-            // Redirect after successful login.
+            // Redirect users according to their role.
+            if (Auth::user()->role === 'student') {
+                return redirect()->route('student.dashboard');
+            }
+
+            if (Auth::user()->role === 'teacher') {
+                return redirect()->route('teacher.dashboard');
+            }
+
             return redirect('/');
         }
 

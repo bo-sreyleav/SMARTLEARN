@@ -1,73 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Teacher Dashboard - SMARTLEARN</title>
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 30px;
-        }
+@extends('layouts.app')
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-        }
+@section('title', 'Teacher Dashboard - SMARTLEARN')
 
-        .header {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 25px;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            text-align: center;
-        }
-
-        .card h2 {
-            font-size: 32px;
-            color: #2563eb;
-        }
-
-        .actions a {
-            display: inline-block;
-            background: #2563eb;
-            color: white;
-            padding: 12px 18px;
-            text-decoration: none;
-            border-radius: 5px;
-            margin-right: 10px;
-        }
-
-        .logout {
-            background: #dc2626;
-            color: white;
-            padding: 10px 15px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-        }
-    </style>
-</head>
-
-<body>
+@section('content')
 
 <div class="container">
 
-    <div class="header">
+    <div class="header card">
         <h1>SMARTLEARN</h1>
 
         <h2>Teacher Dashboard</h2>
@@ -76,7 +16,7 @@
 
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button class="logout" type="submit">Logout</button>
+            <button class="btn" type="submit">Logout</button>
         </form>
     </div>
 
@@ -101,17 +41,18 @@
 
     <br>
 
-    <div class="actions">
-        <a href="{{ route('teacher.courses.index') }}">
+    <div class="dashboard-actions">
+
+        <a href="{{ route('teacher.courses.index') }}" class="btn">
             Manage My Courses
         </a>
 
-        <a href="{{ route('teacher.courses.create') }}">
+        <a href="{{ route('teacher.courses.create') }}" class="btn">
             Create New Course
         </a>
+
     </div>
 
 </div>
 
-</body>
-</html>
+@endsection

@@ -1,36 +1,60 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>My Enrolled Courses - SMARTLEARN</title>
-</head>
-<body>
 
-    <h1>My Enrolled Courses</h1>
+@extends('layouts.app')
 
-    <a href="{{ route('student.courses.index') }}">Browse Courses</a>
+@section('title', 'My Enrolled Courses - SMARTLEARN')
 
-    <hr>
+@section('content')
 
-    @forelse ($enrollments as $enrollment)
-        <div style="border: 1px solid #ddd; padding: 15px; margin: 15px 0;">
+<div class="container">
 
-            <h2>{{ $enrollment->course->title }}</h2>
+    <div class="header card">
 
-            <p>
-                {{ $enrollment->course->description ?? 'No description provided.' }}
-            </p>
+        <h1>My Enrolled Courses</h1>
 
-            <a href="{{ route('student.courses.show', $enrollment->course->id) }}">
-                View Course
+        <p>Here are the courses you have joined. Keep learning!</p>
+
+        <a href="{{ route('student.dashboard') }}" class="btn btn-secondary">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+    @if ($enrollments->isEmpty())
+
+        <div class="card">
+            <p>You haven't enrolled in any courses yet.</p>
+
+            <a href="{{ route('student.courses.index') }}" class="btn">
+                Browse Courses
             </a>
+        </div>
+
+    @else
+
+        <div class="course-list">
+
+            @foreach ($enrollments as $enrollment)
+
+                <div class="card course">
+
+                    <h2>{{ $enrollment->course->title }}</h2>
+
+                    <p>
+                        {{ $enrollment->course->description ?? 'No description provided.' }}
+                    </p>
+
+                    <a href="{{ route('student.courses.show', $enrollment->course->id) }}" class="btn">
+                        View Course
+                    </a>
+
+                </div>
+
+            @endforeach
 
         </div>
-    @empty
-        <p>You haven't enrolled in any courses yet.</p>
 
-        <a href="{{ route('student.courses.index') }}">Explore Available Courses</a>
-    @endforelse
+    @endif
 
-</body>
-</html>
+</div>
+
+@endsection

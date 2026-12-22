@@ -1,75 +1,13 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMARTLEARN - Student Dashboard</title>
+@extends('layouts.app')
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f1f5f9;
-            margin: 0;
-            padding: 30px;
-        }
+@section('title', 'Student Dashboard - SMARTLEARN')
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-        }
-
-        .header {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-        }
-
-        h1 {
-            color: #2563eb;
-        }
-
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 20px;
-        }
-
-        .card {
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-        }
-
-        .card h2 {
-            color: #2563eb;
-        }
-
-        .logout {
-            background: #dc2626;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        @media (max-width: 650px) {
-            .cards {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
-</head>
-<body>
-    <a href="{{ route('student.enrollments.index') }}">
-        My Enrolled Courses
-    </a>
+@section('content')
 
 <div class="container">
 
-    <div class="header">
+    <div class="header card">
         <h1>SMARTLEARN</h1>
 
         <h2>Welcome, {{ $student->name }}!</h2>
@@ -78,8 +16,18 @@
 
         <form action="{{ route('logout') }}" method="POST">
             @csrf
-            <button class="logout" type="submit">Logout</button>
+            <button class="btn" type="submit">Logout</button>
         </form>
+    </div>
+
+    <div class="dashboard-actions">
+        <a href="{{ route('student.enrollments.index') }}" class="btn">
+            My Enrolled Courses
+        </a>
+
+        <a href="{{ route('student.courses.index') }}" class="btn">
+            Browse Courses
+        </a>
     </div>
 
     <div class="cards">
@@ -103,5 +51,4 @@
 
 </div>
 
-</body>
-</html>
+@endsection

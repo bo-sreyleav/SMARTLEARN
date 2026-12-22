@@ -1,50 +1,64 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Edit Course - SMARTLEARN</title>
-</head>
-<body>
 
-    <h1>Edit Course</h1>
-    <p>Course Title from Database: {{ $course->title }}</p>
-    <p>Course Description from Database: {{ $course->description }}</p>
+@extends('layouts.app')
 
-    <form action="{{ route('teacher.courses.update', $course->id) }}" method="POST">
-        @csrf
-        @method('PUT')
+@section('title', 'Edit Course - SMARTLEARN')
 
-        <div>
-            <label>Course Title</label>
+@section('content')
+
+<div class="container">
+
+    <div class="card create-course">
+
+        <h1>Edit Course</h1>
+
+        <p>Update your course information below.</p>
+
+        <form action="{{ route('teacher.courses.update', $course->id) }}" method="POST">
+            @csrf
+            @method('PUT')
+
+            <label for="title">Course Title</label>
+
             <input
                 type="text"
+                id="title"
                 name="title"
                 value="{{ old('title', $course->title) }}"
+                placeholder="Enter course title"
                 required
             >
+
             @error('title')
-                <p style="color: red;">{{ $message }}</p>
+                <p class="error">{{ $message }}</p>
             @enderror
-        </div>
 
-        <br>
+            <label for="description">Course Description</label>
 
-        <div>
-            <label>Course Description</label>
-            <textarea name="description" rows="5">{{ old('description', $course->description) }}</textarea>
+            <textarea
+                id="description"
+                name="description"
+                rows="6"
+                placeholder="Describe your course"
+            >{{ old('description', $course->description) }}</textarea>
+
             @error('description')
-                <p style="color: red;">{{ $message }}</p>
+                <p class="error">{{ $message }}</p>
             @enderror
-        </div>
 
-        <br>
+            <br>
 
-        <button type="submit">Update Course</button>
-    </form>
+            <button type="submit" class="btn">
+                Update Course
+            </button>
 
-    <br>
+            <a href="{{ route('teacher.courses.index') }}" class="btn btn-secondary">
+                ← Back to My Courses
+            </a>
 
-    <a href="{{ route('teacher.courses.index') }}">Back to My Courses</a>
+        </form>
 
-</body>
-</html>
+    </div>
+
+</div>
+
+@endsection

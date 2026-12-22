@@ -1,89 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Available Courses - SMARTLEARN</title>
+@extends('layouts.app')
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            margin: 0;
-            padding: 30px;
-        }
+@section('title', 'Browse Courses - SMARTLEARN')
 
-        .container {
-            max-width: 1000px;
-            margin: auto;
-        }
+@section('content')
 
-        h1 {
-            color: #1e293b;
-        }
+<div class="container">
 
-        .course {
-            background: white;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            box-shadow: 0 2px 5px #ddd;
-        }
+    <div class="header card">
 
-        .course h2 {
-            color: #2563eb;
-        }
+        <h1>Browse Courses</h1>
 
-        .empty {
-            background: white;
-            padding: 25px;
-            border-radius: 8px;
-            color: #64748b;
-        }
-    </style>
-</head>
-<body>
+        <p>Explore available courses and start learning today!</p>
 
-    <div class="container">
+        <a href="{{ route('student.dashboard') }}" class="btn btn-secondary">
+            ← Back to Dashboard
+        </a>
 
-        <h1>Available Courses</h1>
-        <p>Explore courses and start learning with SMARTLEARN.</p>
+    </div>
 
-        @if ($courses->isEmpty())
+    @if ($courses->isEmpty())
 
-            <div class="empty">
-                <h3>No courses available yet.</h3>
-                <p>Please check back later for new courses.</p>
-            </div>
+        <div class="card">
+            <p>No courses are available at the moment. Please check back later.</p>
+        </div>
 
-        @else
+    @else
+
+        <div class="course-list">
 
             @foreach ($courses as $course)
-                <div class="course">
+
+                <div class="card course">
+
                     <h2>{{ $course->title }}</h2>
 
                     <p>
                         {{ $course->description ?? 'No description provided.' }}
                     </p>
 
-                    <a href="{{ route('student.courses.show', $course->id) }}"
-                    style="
-                            display: inline-block;
-                            background: #2563eb;
-                            color: white;
-                            padding: 10px 15px;
-                            text-decoration: none;
-                            border-radius: 5px;
-                    ">
+                    <a href="{{ route('student.courses.show', $course->id) }}" class="btn">
                         View Course
                     </a>
+
                 </div>
 
             @endforeach
 
-        @endif
+        </div>
 
-    </div>
+    @endif
 
-</body>
-</html>
+</div>
+
+@endsection

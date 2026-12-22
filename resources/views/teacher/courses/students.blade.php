@@ -1,63 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <title>Enrolled Students - SMARTLEARN</title>
+@extends('layouts.app')
 
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            padding: 30px;
-        }
+@section('title', 'Course Students - SMARTLEARN')
 
-        .container {
-            max-width: 900px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-        }
-
-        .student {
-            border: 1px solid #ddd;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 5px;
-        }
-    </style>
-</head>
-<body>
+@section('content')
 
 <div class="container">
 
-    <h1>Enrolled Students</h1>
+    <div class="card">
 
-    <h2>Course: {{ $course->title }}</h2>
+        <h1>Course Students</h1>
 
-    <p>Total Students: {{ $course->enrollments->count() }}</p>
+        <h2>{{ $course->title }}</h2>
 
-    <hr>
+        <p>Students enrolled in this course.</p>
 
-    @forelse ($course->enrollments as $enrollment)
+        <p>
+            <strong>Total Students:</strong>
+            {{ $course->enrollments->count() }}
+        </p>
 
-        <div class="student">
-            <h3>{{ $enrollment->student->name }}</h3>
+    </div>
 
-            <p>Email: {{ $enrollment->student->email }}</p>
+    <br>
+
+    @if ($course->enrollments->isEmpty())
+
+        <div class="card">
+            <p>No students have enrolled in this course yet.</p>
         </div>
 
-    @empty
+    @else
 
-        <p>No students have enrolled in this course yet.</p>
+        <div class="card">
 
-    @endforelse
+            <h2>Enrolled Students</h2>
 
-    <a href="{{ route('teacher.courses.index') }}">
-        Back to My Courses
+            @foreach ($course->enrollments as $enrollment)
+
+                <div style="padding: 15px 0; border-bottom: 1px solid var(--border);">
+
+                    <strong>{{ $enrollment->student->name }}</strong>
+
+                    <p>{{ $enrollment->student->email }}</p>
+
+                </div>
+
+            @endforeach
+
+        </div>
+
+    @endif
+
+    <br>
+
+    <a href="{{ route('teacher.courses.index') }}" class="btn btn-secondary">
+        ← Back to My Courses
     </a>
 
 </div>
 
-</body>
-</html>
+@endsection
