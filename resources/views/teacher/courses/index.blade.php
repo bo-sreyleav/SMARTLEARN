@@ -82,9 +82,28 @@
                         {{ $course->description ?? 'No description provided.' }}
                     </p>
 
-                    <p class="status">
-                        {{ $course->is_published ? 'Published' : 'Draft' }}
-                    </p>
+         <p class="status">
+    {{ $course->is_published ? 'Published' : 'Draft' }}
+</p>
+
+        @if (!$course->is_published)
+            <form action="{{ route('teacher.courses.publish', $course->id) }}" method="POST">
+                @csrf
+
+                <button type="submit" style="
+                    background: #16a34a;
+                    color: white;
+                    padding: 10px 15px;
+                    border: none;
+                    border-radius: 5px;
+                    cursor: pointer;
+                ">
+                    Publish Course
+                </button>
+            </form>
+        @endif
+                
+                
                 </div>
 
             @endforeach

@@ -4,6 +4,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\StudentDashboardController;
 use App\Http\Controllers\Teacher\CourseController;
+use App\Http\Controllers\Student\CourseController as StudentCourseController;
+use App\Http\Controllers\Student\EnrollmentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -27,11 +29,23 @@ Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
 
 // Student Dashboard - only logged-in users can access
+
 Route::get('/student/dashboard', [StudentDashboardController::class, 'index'])
     ->middleware('auth')
     ->name('student.dashboard');
-
-
+Route::get('/student/courses', [StudentCourseController::class, 'index'])
+    ->middleware('auth')
+    ->name('student.courses.index');
+Route::get('/student/courses/{id}', [StudentCourseController::class, 'show'])
+    ->middleware('auth')
+    ->name('student.courses.show');
+Route::post('/student/courses/{courseId}/enroll', [EnrollmentController::class, 'store'])
+    ->middleware('auth')
+    ->name('student.courses.enroll');
+Route::get('/student/my-courses', [EnrollmentController::class, 'index'])
+    ->middleware('auth')
+    ->name('student.enrollments.index');
+    
 // Teacher Course Management - teachers only
 Route::middleware(['auth', 'teacher'])->group(function () {
 
@@ -43,5 +57,7 @@ Route::middleware(['auth', 'teacher'])->group(function () {
 
     Route::post('/teacher/courses', [CourseController::class, 'store'])
         ->name('teacher.courses.store');
-
+     
+    Route::post('/teacher/courses/{id}/publish', [CourseController::class, 'publish'])
+        ->name('teacher.courses.publish');
 });

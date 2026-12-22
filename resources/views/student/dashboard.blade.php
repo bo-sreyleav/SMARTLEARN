@@ -63,6 +63,9 @@
     </style>
 </head>
 <body>
+    <a href="{{ route('student.enrollments.index') }}">
+        My Enrolled Courses
+    </a>
 
 <div class="container">
 
@@ -82,7 +85,7 @@
     <div class="cards">
 
         <div class="card">
-            <h2>0</h2>
+            <h2>{{ $enrolledCoursesCount }}</h2>
             <p>Enrolled Courses</p>
         </div>
 

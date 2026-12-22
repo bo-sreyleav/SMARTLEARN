@@ -28,6 +28,7 @@ class CourseController extends Controller
     // Save a new course
     public function store(Request $request)
     {
+        
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'description' => ['nullable', 'string', 'max:1000'],
@@ -44,4 +45,22 @@ class CourseController extends Controller
             ->route('teacher.courses.index')
             ->with('success', 'Course created successfully!');
             }
-}
+
+        // Publish a course
+    public function publish($id)
+    {
+        $course = Course::where('teacher_id', Auth::id())
+            ->findOrFail($id);
+
+        $course->update([
+            'is_published' => true,
+        ]);
+
+        return redirect()
+            ->route('teacher.courses.index')
+            ->with('success', 'Course published successfully!');
+    }
+
+     
+      }
+

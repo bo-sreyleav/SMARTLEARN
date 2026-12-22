@@ -12,7 +12,12 @@ class StudentDashboardController extends Controller
         // Get the currently logged-in student
         $student = Auth::user();
 
+       $enrolledCoursesCount = $student->enrollments()->count();
+
         // Display the student dashboard page
-        return view('student.dashboard', compact('student'));
+        return view('student.dashboard', compact(
+            'student',
+            'enrolledCoursesCount'
+            ));
     }
 }
