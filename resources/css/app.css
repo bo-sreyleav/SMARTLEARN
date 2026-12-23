@@ -299,6 +299,383 @@ body {
     line-height: 1.6;
 }
 
+/* Reset Password Button */
+.login-form-container button {
+    width: 100%;
+    padding: 14px 20px;
+    margin-top: 15px;
+    background: #4f46e5;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        background 0.3s ease,
+        transform 0.2s ease;
+}
+
+.login-form-container button:hover {
+    background: #4338ca;
+    transform: translateY(-2px);
+}
+
+.login-form-container button:active {
+    transform: translateY(0);
+}
+
+/* ==========================================
+   SMARTLEARN - RESET PASSWORD PAGE
+========================================== */
+
+.reset-screen {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100vh;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    background: #ffffff;
+    font-family: "Inter", Arial, sans-serif;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   LEFT PURPLE SECTION
+========================================== */
+
+.reset-left {
+    position: relative;
+
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 48px 50px;
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #4f46e5;
+    color: #ffffff;
+}
+
+.reset-brand {
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.4px;
+    text-decoration: none;
+}
+
+.reset-left-content {
+    position: absolute;
+
+    top: 50%;
+    left: 50px;
+    right: 45px;
+
+    transform: translateY(-50%);
+}
+
+.reset-left-content h1 {
+    color: #ffffff;
+
+    font-size: clamp(27px, 3vw, 35px);
+    font-weight: 750;
+    line-height: 1.3;
+    letter-spacing: -0.8px;
+
+    margin-bottom: 20px;
+}
+
+.reset-left-content p {
+    max-width: 400px;
+
+    color: rgba(255, 255, 255, 0.88);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.reset-footer {
+    position: absolute;
+
+    bottom: 30px;
+    left: 50px;
+
+    color: rgba(255, 255, 255, 0.85);
+
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* ==========================================
+   RIGHT WHITE SECTION
+========================================== */
+
+.reset-right {
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 45px;
+    box-sizing: border-box;
+
+    background: #ffffff;
+}
+
+.reset-form-container {
+    width: 100%;
+    max-width: 380px;
+}
+
+/* ==========================================
+   FORM HEADING
+========================================== */
+
+.reset-heading {
+    margin-bottom: 32px;
+}
+
+.reset-heading h2 {
+    color: #172033;
+
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.7px;
+
+    margin-bottom: 12px;
+}
+
+.reset-heading p {
+    color: #737b89;
+
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ==========================================
+   INPUT FIELDS
+========================================== */
+
+.reset-field {
+    width: 100%;
+    margin-bottom: 23px;
+}
+
+.reset-field label {
+    display: block;
+
+    color: #273244;
+
+    font-size: 13px;
+    font-weight: 650;
+
+    margin-bottom: 10px;
+}
+
+.reset-field input {
+    display: block;
+
+    width: 100%;
+    height: 48px;
+
+    padding: 0 15px;
+    box-sizing: border-box;
+
+    border: 1px solid #dfe3eb;
+    border-radius: 8px;
+
+    background: #ffffff;
+    color: #172033;
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition: all 0.2s ease;
+}
+
+.reset-field input::placeholder {
+    color: #a0a7b3;
+}
+
+.reset-field input:hover {
+    border-color: #a5a9f5;
+}
+
+.reset-field input:focus {
+    border-color: #4f46e5;
+
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+/* ==========================================
+   RESET BUTTON
+========================================== */
+
+.reset-button {
+    width: 100%;
+    height: 48px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: #4f46e5;
+    color: #ffffff;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.reset-button:hover {
+    background: #4338ca;
+
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.2);
+
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   BACK TO LOGIN
+========================================== */
+
+.reset-login {
+    margin-top: 25px;
+
+    text-align: center;
+
+    color: #737b89;
+    font-size: 13px;
+}
+
+.reset-login a {
+    color: #4f46e5;
+
+    font-weight: 700;
+    text-decoration: none;
+
+    margin-left: 4px;
+}
+
+.reset-login a:hover {
+    text-decoration: underline;
+}
+
+/* ==========================================
+   ERROR MESSAGE
+========================================== */
+
+.reset-error {
+    padding: 13px 15px;
+    margin-bottom: 22px;
+
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+
+    background: #fef2f2;
+    color: #b91c1c;
+
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.reset-error p {
+    margin: 3px 0;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
+    .reset-left {
+        padding: 40px 30px;
+    }
+
+    .reset-left-content {
+        left: 30px;
+        right: 25px;
+    }
+
+    .reset-footer {
+        left: 30px;
+    }
+
+    .reset-right {
+        padding: 30px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+    .reset-screen {
+        position: relative;
+
+        display: flex;
+        flex-direction: column;
+
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .reset-left {
+        min-height: 270px;
+        height: 270px;
+
+        padding: 28px 25px;
+    }
+
+    .reset-left-content {
+        position: static;
+        transform: none;
+        margin-top: 45px;
+    }
+
+    .reset-left-content h1 {
+        font-size: 26px;
+        margin-bottom: 12px;
+    }
+
+    .reset-left-content p {
+        font-size: 13px;
+    }
+
+    .reset-footer {
+        display: none;
+    }
+
+    .reset-right {
+        min-height: 540px;
+        padding: 45px 25px;
+    }
+
+    .reset-form-container {
+        max-width: 430px;
+    }
+}
+
 /* ==============================
    SMARTLEARN PUBLIC HOMEPAGE
 ================================ */

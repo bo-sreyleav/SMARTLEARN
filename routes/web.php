@@ -8,6 +8,7 @@ use App\Http\Controllers\Student\CourseController as StudentCourseController;
 use App\Http\Controllers\Student\EnrollmentController;
 use App\Http\Controllers\Teacher\TeacherDashboardController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
+use App\Http\Controllers\Auth\ResetPasswordController;
 
 // SMARTLEARN Public Homepage
 Route::get('/', function () {
@@ -39,6 +40,15 @@ Route::get('/forgot-password', [ForgotPasswordController::class, 'show'])
 Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])
     ->middleware('guest')
     ->name('password.email');
+
+// Reset Password
+Route::get('/reset-password/{token}', [ResetPasswordController::class, 'show'])
+    ->middleware('guest')
+    ->name('password.reset');
+
+Route::post('/reset-password', [ResetPasswordController::class, 'update'])
+    ->middleware('guest')
+    ->name('password.update');
 
 // Student Dashboard - only logged-in users can access
 
