@@ -1,82 +1,127 @@
+
 @extends('layouts.app')
 
-@section('title', 'Register - SMARTLEARN')
+@section('title', 'Register - SmartLearn')
 
 @section('content')
 
-<div class="container">
+<div class="login-screen">
 
-    <div class="card create-course">
+    {{-- LEFT PURPLE SECTION --}}
+    <div class="login-left">
 
-        <h1>SMARTLEARN</h1>
+        <a href="{{ route('home') }}" class="login-brand">
+            SmartLearn
+        </a>
 
-        <h2>Create Your Account</h2>
+        <div class="login-left-content">
+            <h1>
+                Start learning today.<br>
+                Build your future.
+            </h1>
 
-        <p>Join SMARTLEARN and start your learning journey!</p>
+            <p>
+                Join SmartLearn to access courses, quizzes and assignments.
+                Learn new skills and grow together with our learning community.
+            </p>
+        </div>
 
-        @if ($errors->any())
-            <div class="error">
-                @foreach ($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
+        <div class="login-footer">
+            RUPP
+        </div>
+
+    </div>
+
+    {{-- RIGHT WHITE SECTION --}}
+    <div class="login-right">
+
+        <div class="login-form-container">
+
+            <div class="login-heading">
+                <h2>Create your account</h2>
+                <p>Sign up to start your learning journey.</p>
             </div>
-        @endif
 
-        <form action="{{ route('register.store') }}" method="POST">
-            @csrf
+            {{-- VALIDATION ERRORS --}}
+            @if ($errors->any())
+                <div class="login-error">
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
 
-            <label for="name">Full Name</label>
+            {{-- REGISTRATION FORM --}}
+            <form action="{{ route('register.store') }}" method="POST">
+                @csrf
 
-            <input
-                type="text"
-                id="name"
-                name="name"
-                value="{{ old('name') }}"
-                placeholder="Enter your full name"
-                required
-            >
+                <div class="login-field">
+                    <label for="name">Full Name</label>
 
-            <label for="email">Email Address</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        value="{{ old('name') }}"
+                        placeholder="Enter your full name"
+                        required
+                        autofocus
+                    >
+                </div>
 
-            <input
-                type="email"
-                id="email"
-                name="email"
-                value="{{ old('email') }}"
-                placeholder="Enter your email"
-                required
-            >
+                <div class="login-field">
+                    <label for="email">Email Address</label>
 
-            <label for="password">Password</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        placeholder="you@school.edu"
+                        required
+                    >
+                </div>
 
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Create a password"
-                required
-            >
+                <div class="login-field">
+                    <label for="password">Password</label>
 
-            <label for="password_confirmation">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        required
+                    >
+                </div>
 
-            <input
-                type="password"
-                id="password_confirmation"
-                name="password_confirmation"
-                placeholder="Confirm your password"
-                required
-            >
+                <div class="login-field">
+                    <label for="password_confirmation">
+                        Confirm Password
+                    </label>
 
-            <button type="submit" class="btn">
-                Register
-            </button>
+                    <input
+                        type="password"
+                        id="password_confirmation"
+                        name="password_confirmation"
+                        placeholder="Confirm your password"
+                        required
+                    >
+                </div>
 
-        </form>
+                <button type="submit" class="login-button">
+                    Create Account
+                </button>
 
-        <p>
-            Already have an account?
-            <a href="{{ route('login') }}">Login here</a>
-        </p>
+            </form>
+
+            <div class="login-register">
+                Already have an account?
+                <a href="{{ route('login') }}">
+                    Log in
+                </a>
+            </div>
+
+        </div>
 
     </div>
 

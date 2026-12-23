@@ -7,10 +7,12 @@ use App\Http\Controllers\Teacher\CourseController;
 use App\Http\Controllers\Student\CourseController as StudentCourseController;
 use App\Http\Controllers\Student\EnrollmentController;
 use App\Http\Controllers\Teacher\TeacherDashboardController;
+use App\Http\Controllers\Auth\ForgotPasswordController;
 
+// SMARTLEARN Public Homepage
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('home');
+})->name('home');
 
 Route::get('/register', [RegisterController::class, 'showRegistrationForm'])
     ->name('register');
@@ -28,6 +30,15 @@ Route::post('/login', [LoginController::class, 'login'])
 // Logout.
 Route::post('/logout', [LoginController::class, 'logout'])
     ->name('logout');
+
+    // Forgot Password
+Route::get('/forgot-password', [ForgotPasswordController::class, 'show'])
+    ->middleware('guest')
+    ->name('password.request');
+
+Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLink'])
+    ->middleware('guest')
+    ->name('password.email');
 
 // Student Dashboard - only logged-in users can access
 

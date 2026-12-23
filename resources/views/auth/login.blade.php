@@ -1,61 +1,118 @@
+
 @extends('layouts.app')
 
-@section('title', 'Login - SMARTLEARN')
+@section('title', 'Login - SmartLearn')
 
 @section('content')
 
-<div class="container">
+<div class="login-screen">
 
-    <div class="card create-course">
+    {{-- LEFT SIDE --}}
+    <div class="login-left">
 
-        <h1>SMARTLEARN</h1>
+        <a href="{{ route('home') }}" class="login-brand">
+            SmartLearn
+        </a>
 
-        <h2>Welcome Back!</h2>
+        <div class="login-left-content">
+            <h1>
+                Learn at your pace.<br>
+                Teach with less effort.
+            </h1>
 
-        <p>Login to continue your learning journey.</p>
+            <p>
+                Courses, quizzes and assignments in one place
+                for students, teachers and admins.
+            </p>
+        </div>
 
-        @if ($errors->any())
-            <div class="error">
-                @foreach ($errors->all() as $error)
-                    <p>{{ $error }}</p>
-                @endforeach
+        <div class="login-footer">
+            RUPP
+        </div>
+
+    </div>
+
+
+    {{-- RIGHT SIDE --}}
+    <div class="login-right">
+
+        <div class="login-form-container">
+
+            <div class="login-heading">
+                <h2>Welcome back</h2>
+                <p>Log in to continue to your dashboard.</p>
             </div>
-        @endif
 
-        <form action="{{ route('login.store') }}" method="POST">
-            @csrf
+            {{-- VALIDATION ERRORS --}}
+            @if ($errors->any())
+                <div class="login-error">
+                    @foreach ($errors->all() as $error)
+                        <p>{{ $error }}</p>
+                    @endforeach
+                </div>
+            @endif
 
-            <label for="email">Email Address</label>
+            {{-- LOGIN FORM --}}
+            <form action="{{ route('login.store') }}" method="POST">
+                @csrf
 
-            <input
-                type="email"
-                id="email"
-                name="email"
-                value="{{ old('email') }}"
-                placeholder="Enter your email"
-                required
-            >
+                <div class="login-field">
+                    <label for="email">Email</label>
 
-            <label for="password">Password</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        value="{{ old('email') }}"
+                        placeholder="you@school.edu"
+                        required
+                        autofocus
+                    >
+                </div>
 
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your password"
-                required
-            >
+                <div class="login-field">
+                    <label for="password">Password</label>
 
-            <button type="submit" class="btn">
-                Login
-            </button>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
 
-        </form>
+                <div class="login-options">
 
-        <p>
-            Don't have an account?
-            <a href="{{ route('register') }}">Register here</a>
-        </p>
+                    <label class="remember-option">
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            value="1"
+                        >
+                        <span>Remember me</span>
+                    </label>
+
+                    <a href="{{ route('password.request') }}" class="forgot-link">
+                        Forgot password?
+                    </a>
+
+                </div>
+
+                <button type="submit" class="login-button">
+                    Log in
+                </button>
+
+            </form>
+
+            <div class="login-register">
+                New to SmartLearn?
+                <a href="{{ route('register') }}">
+                    Create an account
+                </a>
+            </div>
+
+        </div>
 
     </div>
 
