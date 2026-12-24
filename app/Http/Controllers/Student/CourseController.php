@@ -19,22 +19,15 @@ class CourseController extends Controller
     }
 
     // Display details of one published course
-public function show($id)
-{
-    $course = Course::where('is_published', true)
-        ->findOrFail($id);
+    public function show($id)
+    {
+        $course = Course::where('is_published', true)
+            ->findOrFail($id);
 
-    $isEnrolled = $course->enrollments()
-        ->where('student_id', Auth::id())
-        ->exists();
+        $isEnrolled = $course->enrollments()
+            ->where('student_id', Auth::id())
+            ->exists();
 
-    return view('student.courses.show', compact('course', 'isEnrolled'));
-
-    $course = Course::where('is_published', true)
-        ->findOrFail($id);
-
-    return view('student.courses.show', compact('course'));
-   
+        return view('student.courses.show', compact('course', 'isEnrolled'));
     }
-
 }

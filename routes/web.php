@@ -5,10 +5,12 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\StudentDashboardController;
 use App\Http\Controllers\Teacher\CourseController;
 use App\Http\Controllers\Student\CourseController as StudentCourseController;
-use App\Http\Controllers\Student\EnrollmentController;
+use App\Http\Controllers\Student\ProgressController;
 use App\Http\Controllers\Teacher\TeacherDashboardController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\StudentAssignmentController;
+
 
 // SMARTLEARN Public Homepage
 Route::get('/', function () {
@@ -61,12 +63,61 @@ Route::get('/student/courses', [StudentCourseController::class, 'index'])
 Route::get('/student/courses/{id}', [StudentCourseController::class, 'show'])
     ->middleware('auth')
     ->name('student.courses.show');
-Route::post('/student/courses/{courseId}/enroll', [EnrollmentController::class, 'store'])
+Route::post('/student/courses/{courseId}/enroll', [ProgressController::class, 'store'])
     ->middleware('auth')
     ->name('student.courses.enroll');
-Route::get('/student/my-courses', [EnrollmentController::class, 'index'])
+Route::get('/student/progress', [ProgressController::class, 'index'])
     ->middleware('auth')
-    ->name('student.enrollments.index');
+    ->name('student.progress.index');
+
+// Student Assignments - logged-in students only
+Route::middleware('auth')->group(function () {
+
+    Route::get('/student/assignments', function () {
+        return view('student.assignments.index');
+    })->name('student.assignments.index');
+
+    Route::get('/student/assignments/{id}', function ($id) {
+        return view('student.assignments.show');
+    })->name('student.assignments.show');
+
+    Route::get('/student/assignments/{id}/selected', function ($id) {
+        return view('student.assignments.selected');
+    })->name('student.assignments.selected');
+
+    Route::post('/student/assignments/{id}/selected', function ($id) {
+        return view('student.assignments.selected');
+    })->name('student.assignments.select');
+
+    Route::get('/student/assignments/{id}/submitted', function ($id) {
+        return view('student.assignments.submitted');
+    })->name('student.assignments.submitted');
+
+});
+
+Route::get('/student/assignments/{id}', function ($id) {
+    return view('student.assignments.show');
+});
+
+Route::get('/student/assignments/{id}/selected', function ($id) {
+    return view('student.assignments.selected');
+});
+
+Route::post('/student/assignments/{id}/selected', function ($id) {
+    return view('student.assignments.selected');
+});
+
+Route::get('/student/assignments/{id}/submitted', function ($id) {
+    return view('student.assignments.submitted');
+});
+
+Route::get('/student/lessons/7', function () {
+    return view('student.lessons.show');
+})->middleware('auth')->name('student.lessons.show');
+
+Route::get('/student/quizzes/biology-quiz-4', function () {
+    return view('student.quizzes.show');
+})->middleware('auth')->name('student.quizzes.show');
 
 // Teacher Course Management - teachers only
 Route::middleware(['auth', 'teacher'])->group(function () {

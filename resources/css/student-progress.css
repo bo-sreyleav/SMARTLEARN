@@ -1,0 +1,348 @@
+/* PROGRESS PAGE */
+
+.sp-content {
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 32px 36px 50px;
+}
+
+.sp-heading {
+    margin-bottom: 28px;
+}
+
+.sp-heading h1 {
+    color: #172554;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.sp-heading p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* SUMMARY CARDS */
+
+.sp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 34px;
+}
+
+.sp-stat-card {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    padding: 23px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.sp-stat-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.sp-stat-icon.blue {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.sp-stat-icon.purple {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.sp-stat-icon.green {
+    color: #059669;
+    background: #ecfdf5;
+}
+
+.sp-stat-card p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.sp-stat-card h2 {
+    color: #172554;
+    font-size: 30px;
+    margin: 0 0 13px;
+    font-weight: 700;
+}
+
+.sp-stat-note {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.sp-progress-track {
+    height: 8px;
+    width: 100%;
+    background: #eaf0f8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.sp-progress-fill {
+    height: 100%;
+    background: #3b82f6;
+    border-radius: 20px;
+}
+
+/* SECTIONS */
+
+.sp-section {
+    margin-bottom: 30px;
+}
+
+.sp-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 17px;
+}
+
+.sp-section-heading h2 {
+    color: #172554;
+    font-size: 19px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.sp-section-heading span {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* COURSE PROGRESS */
+
+.sp-course-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.sp-course-card {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+.sp-course-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.sp-course-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.sp-course-icon.biology {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.sp-course-icon.english {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.sp-course-icon.math {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.sp-course-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sp-course-info h3 {
+    color: #1e293b;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 5px;
+}
+
+.sp-course-info p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+.sp-course-top > strong {
+    color: #2563eb;
+    font-size: 14px;
+}
+
+/* TEACHER GRADES */
+
+.sp-grades-list {
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.sp-grade-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 22px;
+    border-bottom: 1px solid #edf1f7;
+}
+
+.sp-grade-row:last-child {
+    border-bottom: none;
+}
+
+.sp-grade-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+}
+
+.sp-grade-icon.quiz {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.sp-grade-icon.assignment {
+    color: #059669;
+    background: #ecfdf5;
+}
+
+.sp-grade-icon.essay {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.sp-grade-info {
+    flex: 1;
+}
+
+.sp-grade-info h3 {
+    color: #1e293b;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 0 0 5px;
+}
+
+.sp-grade-info p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+.sp-grade-row > strong {
+    color: #059669;
+    font-size: 16px;
+}
+
+.sp-grade-row small {
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .sp-course-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .sp-content {
+        padding: 24px 18px;
+    }
+
+    .sp-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-course-list {
+        grid-template-columns: 1fr;
+    }
+
+    .sp-heading h1 {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sp-grade-row {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .sp-grade-info h3 {
+        font-size: 12px;
+    }
+}
+
+/* PROGRESS PAGE SIDEBAR ROLE */
+
+.sp-sidebar-role {
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 0 15px;
+    margin-top: -32px;
+    margin-bottom: 28px;
+}
+
+/* PROGRESS PAGE COURSE CARDS */
+
+.sp-course-card {
+    min-width: 0;
+}
+
+.sp-course-info h3 {
+    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+/* PROGRESS PAGE SPACING */
+
+.sp-section + .sp-section {
+    margin-top: 32px;
+}
+
+/* PROGRESS PAGE RESPONSIVE */
+
+@media (max-width: 768px) {
+    .sp-sidebar-role {
+        margin-top: -10px;
+    }
+
+    .sp-course-list {
+        grid-template-columns: 1fr;
+    }
+}

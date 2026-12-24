@@ -31,11 +31,11 @@
                 Quizzes
             </a>
 
-            <a href="{{ route('student.enrollments.index') }}">
-                Enrolled Courses
+            <a href="{{ route('student.progress.index') }}">
+                Progress
             </a>
 
-            <a href="{{ route('student.enrollments.index') }}">
+            <a href="#">
                 Pending Assignments
             </a>
         </nav>
@@ -76,18 +76,11 @@
                 {{-- Notification --}}
                 <button type="button"
                         class="sd-notification-button"
-                        aria-label="Notifications"
-                        title="Notifications">
-
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                         viewBox="0 0 24 24"
-                         fill="none"
-                         stroke="currentColor"
-                         stroke-width="1.8">
+                        aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
                         <path d="M10 21h4"></path>
                     </svg>
-
                     <span class="sd-notification-dot"></span>
                 </button>
 
@@ -153,7 +146,7 @@
             <div class="sd-courses">
 
                 <article class="sd-course">
-                    <div class="sd-course-icon">🧬</div>
+                    <div class="sd-course-icon"></div>
                     <h3>Introduction to Biology</h3>
 
                     <div class="sd-course-meta">
@@ -171,7 +164,7 @@
                 </article>
 
                 <article class="sd-course">
-                    <div class="sd-course-icon">📖</div>
+                    <div class="sd-course-icon"></div>
                     <h3>English Writing Skills</h3>
 
                     <div class="sd-course-meta">
@@ -189,7 +182,7 @@
                 </article>
 
                 <article class="sd-course">
-                    <div class="sd-course-icon">📐</div>
+                    <div class="sd-course-icon"></div>
                     <h3>Basic Mathematics</h3>
 
                     <div class="sd-course-meta">

@@ -7,7 +7,7 @@ use App\Models\Course;
 use App\Models\Enrollment;
 use Illuminate\Support\Facades\Auth;
 
-class EnrollmentController extends Controller
+class ProgressController extends Controller
 {
     // Display courses enrolled by the logged-in student
     public function index()
@@ -17,7 +17,7 @@ class EnrollmentController extends Controller
             ->latest()
             ->get();
 
-        return view('student.enrollments.index', compact('enrollments'));
+        return view('student.progress.index', compact('enrollments'));
     }
     // Enroll the logged-in student in a course
     public function store($courseId)
