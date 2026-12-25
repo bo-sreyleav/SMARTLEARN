@@ -15,6 +15,7 @@ export default defineConfig({
                 "resources/css/student-quizzes.css",
                 "resources/css/student-assignments.css",
                 "resources/js/app.js",
+                "resources/js/student-lessons.js",
             ],
             refresh: true,
         }),

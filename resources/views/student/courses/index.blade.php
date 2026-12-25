@@ -7,7 +7,8 @@
 
 @vite([
     'resources/css/student-dashboard.css',
-    'resources/css/student-courses.css'
+    'resources/css/student-courses.css',
+    'resources/js/student-courses.js'
 ])
 
 <div class="student-dashboard">
@@ -18,12 +19,34 @@
         <div class="sd-logo">SmartLearn</div>
 
         <nav class="sd-nav">
-            <a href="{{ url('/student/dashboard') }}">Dashboard</a>
-            <a href="{{ route('student.courses.index') }}" class="active">Courses</a>
-            <a href="#">Lessons</a>
-            <a href="#">Quizzes</a>
-            <a href="{{ route('student.progress.index') }}">Progress</a>
-            <a href="#">Pending Assignments</a>
+            <a href="{{ route('student.dashboard') }}">
+                Dashboard
+            </a>
+
+            <a href="{{ route('student.courses.index') }}"
+            class="{{ request()->routeIs('student.courses.*') ? 'active' : '' }}">
+                Courses
+            </a>
+
+            <a href="{{ route('student.lessons.index') }}"
+            class="{{ request()->routeIs('student.lessons.*') ? 'active' : '' }}">
+                Lessons
+            </a>
+
+            <a href="{{ route('student.quizzes.index') }}"
+            class="{{ request()->routeIs('student.quizzes.*') ? 'active' : '' }}">
+                Quizzes
+            </a>
+
+            <a href="{{ route('student.assignments.index') }}"
+            class="{{ request()->routeIs('student.assignments.*') ? 'active' : '' }}">
+                Assignments
+            </a>
+
+            <a href="{{ route('student.progress.index') }}"
+            class="{{ request()->routeIs('student.progress.*') ? 'active' : '' }}">
+                Progress
+            </a>
         </nav>
 
         <div class="sd-sidebar-bottom">
@@ -102,7 +125,7 @@
             <div class="smc-course-grid">
 
                 {{-- Biology --}}
-                <article class="smc-course-card">
+                <article class="smc-course-card" data-progress="70">
                     <div class="smc-course-cover biology">
                         <span>BIOLOGY</span>
                         <div class="smc-cover-symbol">B</div>
@@ -150,7 +173,10 @@
 
                         <div class="smc-card-footer">
                             <span>40% complete</span>
-                            <a href="{{ url('/student/courses') }}">Open</a>
+                            <a href="#" class="smc-open-disabled"
+                                onclick="return false;">
+                                    Coming soon
+                          </a>
                         </div>
                     </div>
                 </article>
@@ -177,7 +203,9 @@
 
                         <div class="smc-card-footer">
                             <span>90% complete</span>
-                            <a href="{{ url('/student/courses') }}">Open</a>
+                            <a href="#" class="smc-open-disabled" onclick="return false;">
+                                Coming soon
+                            </a>
                         </div>
                     </div>
                 </article>
@@ -204,7 +232,9 @@
 
                         <div class="smc-card-footer">
                             <span>15% complete</span>
-                            <a href="{{ url('/student/courses') }}">Open</a>
+                            <a href="#" class="smc-open-disabled" onclick="return false;">
+                                Coming soon
+                            </a>
                         </div>
                     </div>
                 </article>
@@ -231,7 +261,9 @@
 
                         <div class="smc-card-footer">
                             <span>55% complete</span>
-                            <a href="{{ url('/student/courses') }}">Open</a>
+                            <a href="#" class="smc-open-disabled" onclick="return false;">
+                                Coming soon
+                            </a>
                         </div>
                     </div>
                 </article>
@@ -258,7 +290,9 @@
 
                         <div class="smc-card-footer">
                             <span>100% complete</span>
-                            <a href="{{ url('/student/courses') }}">Open</a>
+                            <a href="#" class="smc-open-disabled" onclick="return false;">
+                                Coming soon
+                            </a>
                         </div>
                     </div>
                 </article>

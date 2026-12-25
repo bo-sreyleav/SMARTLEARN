@@ -21,7 +21,10 @@
         <nav class="sd-nav">
             <a href="{{ url('/student/dashboard') }}">Dashboard</a>
             <a href="{{ url('/student/courses') }}">Courses</a>
-            <a href="{{ url('/student/lessons/7') }}">Lessons</a>
+            <a href="{{ route('student.lessons.index') }}"
+                class="{{ request()->routeIs('student.lessons.index') ? 'active' : '' }}">
+                    Lessons
+            </a>
             <a href="{{ url('/student/quizzes/biology-quiz-4') }}">Quizzes</a>
             <a href="{{ url('/student/assignments') }}" class="active">Assignments</a>
             <a href="{{ url('/student/progress') }}">Progress</a>

@@ -21,7 +21,10 @@
         <nav class="sd-nav">
             <a href="{{ url('/student/dashboard') }}">Dashboard</a>
             <a href="{{ route('student.courses.index') }}">Courses</a>
-            <a href="{{ url('/student/lessons/7') }}">Lessons</a>
+           <a href="{{ route('student.lessons.index') }}"
+                class="{{ request()->routeIs('student.lessons.index') ? 'active' : '' }}">
+                    Lessons
+         </a>
             <a href="{{ url('/student/quizzes/biology-quiz-4') }}">Quizzes</a>
             <a href="{{ url('/student/assignments') }}" class="active">Assignments</a>
             <a href="{{ url('/student/progress') }}">Progress</a>
@@ -133,31 +136,20 @@
                                 </td>
                             </tr>
 
-                            <tr>
-                                <td>
-                                    <strong>Assignment 1</strong>
-                                </td>
-                                <td>Biology</td>
-                                <td>Oct 10</td>
-                                <td>
-                                    <span class="sa-status graded">Graded</span>
-                                </td>
-                                <td class="sa-grade">82 / 100</td>
-                                <td>
-                                    <a href="{{ url('/student/assignments/4') }}"
-                                       class="sa-action secondary">View</a>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-            </section>
-
-        </div>
-    </main>
-
-</div>
-
-</body>
-</html>
+                   
+                            
+            <tr>
+                <td>
+                    <strong>Essay draft</strong>
+                </td>
+                <td>English Writing Skills</td>
+                <td>Oct 23</td>
+                <td>
+                    <span class="sa-status graded">Graded</span>
+                </td>
+                <td class="sa-grade">88 / 100</td>
+                <td>
+                    <a href="{{ url('/student/assignments/4/graded') }}"
+                    class="sa-action secondary">View</a>
+                </td>
+            </tr>

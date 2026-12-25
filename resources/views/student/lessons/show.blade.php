@@ -1,14 +1,78 @@
-
 @extends('layouts.app')
 
-@section('title', 'Lesson 7: Cell Division - SMARTLEARN')
+@section('title', 'Lesson - SMARTLEARN')
+
+@section('content')
+
+@php
+    $lessons = [
+        1 => [
+            'title' => 'Introduction to Biology',
+            'description' => 'Learn the basics of biology and living organisms. Discover how biology helps us understand life, living things, and the natural world.',
+            'summary' => 'This lesson introduces biology as the scientific study of life. You will explore the characteristics of living organisms and the importance of biology in everyday life.',
+            'file' => 'Lesson-1-slides.pdf',
+        ],
+        2 => [
+            'title' => 'Scientific Method',
+            'description' => 'Understand observation, experiments, hypotheses, and scientific conclusions.',
+            'summary' => 'This lesson explains how scientists investigate questions. You will learn the steps of the scientific method and how experiments help test ideas.',
+            'file' => 'Lesson-2-slides.pdf',
+        ],
+        3 => [
+            'title' => 'Matter and Energy',
+            'description' => 'Explore matter, energy, and their important roles in living systems.',
+            'summary' => 'This lesson introduces matter and energy. You will learn about their properties and how energy supports the activities of living organisms.',
+            'file' => 'Lesson-3-slides.pdf',
+        ],
+        4 => [
+            'title' => 'Cells',
+            'description' => 'Discover cell structures and understand the functions of different cell parts.',
+            'summary' => 'This lesson introduces cells as the basic units of life. You will explore cell structures and learn how organelles work together.',
+            'file' => 'Lesson-4-slides.pdf',
+        ],
+        5 => [
+            'title' => 'Cell Membranes',
+            'description' => 'Learn how substances move across cell membranes and how cells control what enters and leaves.',
+            'summary' => 'This lesson explains the structure and function of cell membranes. You will explore diffusion, osmosis, and the movement of substances across membranes.',
+            'file' => 'Lesson-5-slides.pdf',
+        ],
+        6 => [
+            'title' => 'Cell Division',
+            'description' => 'Understand how cells grow and divide, and learn the basic stages of cell division.',
+            'summary' => 'This lesson introduces the process of cell division. You will learn how cells divide and why this process is important for growth, repair, and reproduction.',
+            'file' => 'Lesson-6-slides.pdf',
+        ],
+        7 => [
+            'title' => 'Genetics',
+            'description' => 'Explore genes, DNA, and inheritance. Understand how characteristics pass from parents to offspring.',
+            'summary' => 'This lesson introduces genetics and inheritance. You will learn about DNA, genes, chromosomes, and how genetic information influences living organisms.',
+            'file' => 'Lesson-7-slides.pdf',
+        ],
+    ];
+
+    $lessonId = (int) ($lessonId ?? 1);
+    $lessonId = array_key_exists($lessonId, $lessons) ? $lessonId : 1;
+    $lesson = $lessons[$lessonId];
+
+    $previousId = $lessonId > 1 ? $lessonId - 1 : null;
+    $nextId = $lessonId < 7 ? $lessonId + 1 : null;
+
+    $courseLessons = [
+        1 => 'Introduction to Biology',
+        2 => 'Scientific Method',
+        3 => 'Matter and Energy',
+        4 => 'Cells',
+        5 => 'Cell Membranes',
+        6 => 'Cell Division',
+        7 => 'Genetics',
+    ];
+@endphp
 
 @vite([
     'resources/css/student-dashboard.css',
     'resources/css/student-lessons.css'
 ])
 
-@section('content')
 <div class="student-dashboard">
 
     {{-- Sidebar --}}
@@ -18,15 +82,15 @@
 
         <nav class="sd-nav">
             <a href="{{ url('/student/dashboard') }}">Dashboard</a>
-            <a href="{{ route('student.courses.index') }}" class="active">Courses</a>
-            <a href="{{ route('student.lessons.show') }}">Lessons</a>
-            <a href="{{ route('student.quizzes.show') }}">Quizzes</a>
-            <a href="#lesson-content">Assignments</a>
-            <a href="{{ route('student.progress.index') }}">Progress</a>
+            <a href="{{ url('/student/courses') }}">Courses</a>
+            <a href="{{ route('student.lessons.index') }}" class="active">Lessons</a>
+            <a href="{{ url('/student/quizzes') }}">Quizzes</a>
+            <a href="{{ url('/student/assignments') }}">Assignments</a>
+            <a href="{{ url('/student/progress') }}">Progress</a>
         </nav>
 
         <div class="sd-sidebar-bottom">
-            <form method="POST" action="{{ route('logout') }}">
+            <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit" class="sl-logout-button">
                     Logout
@@ -36,143 +100,163 @@
 
     </aside>
 
-    {{-- Main --}}
+    {{-- Main Content --}}
     <main class="sd-main">
 
-        {{-- Lesson content --}}
         <div class="sl-content">
 
+            {{-- Breadcrumb --}}
             <div class="sl-breadcrumb">
-                <a href="{{ route('student.courses.index') }}">Courses</a>
+                <a href="{{ url('/student/courses') }}">Courses</a>
                 <span>/</span>
                 <a href="{{ url('/student/courses/3') }}">Introduction to Biology</a>
                 <span>/</span>
-                <span>Lesson 7</span>
+                <span>Lesson {{ $lessonId }}</span>
             </div>
 
+            {{-- Lesson Heading --}}
             <div class="sl-page-heading">
-                <h1>Lesson 7: Cell Division</h1>
+                <div>
+                    <span class="sl-lesson-label">LESSON {{ $lessonId }}</span>
+                    <h1>Lesson {{ $lessonId }}: {{ $lesson['title'] }}</h1>
+                </div>
             </div>
 
-            <div class="sl-learning-layout">
+            {{-- Lesson Information --}}
+            <section class="sl-lesson-card">
 
-                {{-- LEFT: Lesson --}}
-                <section class="sl-lesson-panel" id="lesson-content">
+                <h2>Lesson {{ $lessonId }}: {{ $lesson['title'] }}</h2>
 
-                    <div class="sl-lesson-header">
-                        <span class="sl-lesson-label">LESSON 7</span>
-                        <h2>Lesson 7: Cell Division</h2>
-                    </div>
+                <p>{{ $lesson['description'] }}</p>
 
-                    <div class="sl-lesson-text">
-                        <p>
-                            This lesson introduces the process of cell division
-                            and explains how cells grow, divide, and reproduce.
-                            Students will learn the basic stages of cell division
-                            and understand why this process is important for
-                            living organisms.
-                        </p>
+                <p class="sl-lesson-intro">
+                    {{ $lesson['summary'] }}
+                </p>
 
-                        <p>
-                            Watch the lesson video below and review the
-                            attached learning materials.
-                        </p>
-                    </div>
+                <div class="sl-video-section">
 
-                    {{-- YouTube video --}}
-                    <div class="sl-video-container">
-                        <iframe
-                            class="sl-video-player"
-                            src="https://www.youtube.com/embed/salY_Sm6mv4"
-                            title="Lesson 7: Cell Division"
-                            frameborder="0"
-                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                            referrerpolicy="strict-origin-when-cross-origin"
-                            allowfullscreen>
-                        </iframe>
-                    </div>
+                    <h3>Lesson Video</h3>
 
-                    {{-- PDF material --}}
-                    <div class="sl-attachment">
+                    @if ($lessonId === 6)
+                        <div class="sl-video-container">
+                            <iframe
+                                src="https://www.youtube.com/embed/salY_Sm6mv4"
+                                title="Cell Division Lesson Video"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    @else
+                        <div class="sl-video-placeholder">
+                            <p>Lesson video will be added here.</p>
+                        </div>
+                    @endif
 
-                        <div class="sl-file-icon">PDF</div>
+                </div>
 
-                        <div class="sl-file-info">
-                            <h3>Lesson-7-slides.pdf</h3>
-                            <p>Lesson learning material</p>
+                {{-- Learning Material --}}
+                <div class="sl-material-section">
+
+                    <h3>Learning Materials</h3>
+
+                    <div class="sl-material-card">
+                        <div class="sl-material-info">
+                            <span class="sl-pdf-label">PDF</span>
+
+                            <div>
+                                <h4>{{ $lesson['file'] }}</h4>
+                                <p>Lesson learning material</p>
+                            </div>
                         </div>
 
-                        <span class="sl-download-button">
+                        <a href="#" class="sl-download-button">
                             Download
-                        </span>
-
+                        </a>
                     </div>
 
-                    {{-- Completion notice --}}
-                    <div class="sl-completion-notice">
-                        <span class="sl-completion-icon">i</span>
-                        <p>
-                            After watching this lesson, mark it as complete
-                            to continue to Biology Quiz 4.
-                        </p>
-                    </div>
+                </div>
 
-                    {{-- Actions --}}
-                    <div class="sl-lesson-actions">
+                {{-- Lesson Note --}}
+                <div class="sl-lesson-note">
+                    <p>
+                        After reviewing this lesson and its learning materials,
+                        continue to the next lesson.
+                    </p>
+                </div>
 
-                        <a
-                            href="{{ url('/student/courses/3') }}"
-                            class="sl-previous-button">
+                {{-- Navigation Buttons --}}
+                <div class="sl-lesson-navigation">
+
+                    @if ($previousId)
+                        <a href="{{ url('/student/lessons/' . $previousId) }}"
+                           class="sl-previous-button">
                             Previous
                         </a>
+                    @else
+                        <span class="sl-previous-button disabled">
+                            Previous
+                        </span>
+                    @endif
 
-                        <a
-                            href="{{ route('student.quizzes.show') }}"
-                            class="sl-complete-button">
-                            Mark complete and continue
+                    @if ($nextId)
+                        <a href="{{ url('/student/lessons/' . $nextId) }}"
+                           class="sl-next-button">
+                            Next Lesson
+                        </a>
+                    @else
+                        <a href="{{ url('/student/quizzes/biology-quiz-4') }}"
+                           class="sl-next-button">
+                            Continue to Quiz
+                        </a>
+                    @endif
+
+                </div>
+
+            </section>
+
+            {{-- Course Lessons --}}
+            <section class="sl-course-lessons">
+
+                <div class="sl-course-lessons-heading">
+                    <h2>Course Lessons</h2>
+                    <span>7 of 10 lessons</span>
+                </div>
+
+                <div class="sl-course-lesson-list">
+
+                    @foreach ($courseLessons as $id => $title)
+
+                        <a href="{{ url('/student/lessons/' . $id) }}"
+                           class="sl-course-lesson-item {{ $id === $lessonId ? 'current' : '' }}">
+
+                            <div class="sl-course-lesson-number">
+                                {{ str_pad($id, 2, '0', STR_PAD_LEFT) }}
+                            </div>
+
+                            <div class="sl-course-lesson-title">
+                                <h3>Lesson {{ $id }}: {{ $title }}</h3>
+                            </div>
+
+                            <span class="sl-course-lesson-status">
+                                {{ $id === $lessonId ? 'Current' : ($id < $lessonId ? 'Done' : 'Upcoming') }}
+                            </span>
+
                         </a>
 
-                    </div>
+                    @endforeach
 
-                </section>
+                </div>
 
-                {{-- RIGHT: Course lessons --}}
-                <aside class="sl-lessons-panel" id="course-lessons">
+                <a href="{{ url('/student/quizzes/biology-quiz-4') }}"
+                   class="sl-course-quiz-link">
+                    Biology Quiz 4
+                </a>
 
-                    <h2>Course lessons</h2>
+            </section>
 
-                    <div class="sl-course-lesson">
-                        <h3>Lesson 5: Cells</h3>
-                        <span class="sl-status sl-done">Done</span>
-                    </div>
-
-                    <div class="sl-course-lesson">
-                        <h3>Lesson 6: Membranes</h3>
-                        <span class="sl-status sl-done">Done</span>
-                    </div>
-
-                    <div class="sl-course-lesson sl-active-lesson">
-                        <h3>Lesson 7: Cell Division</h3>
-                        <span class="sl-status sl-current">Current</span>
-                    </div>
-
-                    <div class="sl-course-lesson">
-                        <h3>Lesson 8: Genetics</h3>
-                        <span class="sl-status sl-upcoming">Upcoming</span>
-                    </div>
-
-                    {{-- Quiz link --}}
-                    <a
-                        href="{{ route('student.quizzes.show') }}"
-                        class="sl-course-lesson sl-quiz-link">
-                        <h3>Biology Quiz 4</h3>
-                        <span class="sl-status sl-upcoming">Quiz</span>
-                    </a>
-
-                </aside>
-
-            </div>
         </div>
+
     </main>
+
 </div>
+
 @endsection

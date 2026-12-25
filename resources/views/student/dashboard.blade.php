@@ -14,38 +14,27 @@
 
         <div class="sd-logo">SmartLearn</div>
 
-        <nav class="sd-nav">
-            <a href="{{ url('/student/dashboard') }}" class="active">
-                Dashboard
+            <nav class="sd-nav">
+                <a href="{{ url('/student/dashboard') }}" class="active">Dashboard</a>
+                <a href="{{ url('/student/courses') }}">Courses</a>
+               <a href="{{ route('student.lessons.index') }}"
+                    class="{{ request()->routeIs('student.lessons.index') ? 'active' : '' }}">
+                        Lessons
             </a>
-
-            <a href="{{ route('student.courses.index') }}">
-                Courses
+               <a href="{{ route('student.quizzes.index') }}"
+                        class="{{ request()->routeIs('student.quizzes.index') ? 'active' : '' }}">
+                            Quizzes
             </a>
-
-            <a href="{{ route('student.courses.index') }}">
-                Lessons
-            </a>
-
-            <a href="{{ route('student.courses.index') }}">
-                Quizzes
-            </a>
-
-            <a href="{{ route('student.progress.index') }}">
-                Progress
-            </a>
-
-            <a href="#">
-                Pending Assignments
-            </a>
-        </nav>
+                <a href="{{ url('/student/assignments') }}">Assignments</a>
+                <a href="{{ url('/student/progress') }}">Progress</a>
+            </nav>
 
         <div class="sd-sidebar-bottom">
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="sd-logout">
-                    Logout
-                </button>
+            <button type="submit" class="sa-logout">
+                Logout
+            </button>
             </form>
         </div>
 
@@ -117,8 +106,8 @@
 
             <div class="sd-stat">
                 <div class="sd-stat-label">Progress</div>
-                <div class="sd-stat-value">3</div>
-            </div>
+                <div class="sd-stat-value">68%</div>
+         </div>
 
             <div class="sd-stat">
                 <div class="sd-stat-label">Average Grade</div>

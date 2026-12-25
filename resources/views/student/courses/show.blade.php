@@ -20,8 +20,11 @@
         <nav class="sd-nav">
             <a href="{{ route('student.dashboard') }}">Dashboard</a>
             <a href="{{ route('student.courses.index') }}" class="active">Courses</a>
-            <a href="{{ route('student.lessons.show') }}">Lessons</a>
-            <a href="{{ route('student.quizzes.show') }}">Quizzes</a>
+            <a href="{{ route('student.lessons.index') }}"
+                class="{{ request()->routeIs('student.lessons.index') ? 'active' : '' }}">
+                    Lessons
+            </a>
+            <a href="{{ route('student.quizzes.index') }}">Quizzes</a>
             <a href="#">Assignments</a>
             <a href="{{ route('student.progress.index') }}">Progress</a>
         </nav>
@@ -60,7 +63,7 @@
                         <h2>Your Progress</h2>
                         <p>70% complete</p>
                     </div>
-                    <a href="{{ route('student.lessons.show') }}" class="scd-continue-button">
+                    <a href="{{ route('student.lessons.show', ['id' => 6]) }}" class="scd-continue-button">
                         Continue lesson 6
                     </a>
                 </div>
@@ -119,7 +122,7 @@
                             <span class="scd-status scd-done">Done</span>
                         </div>
 
-                        <a href="{{ route('student.lessons.show') }}" class="scd-lesson-row scd-current-row">
+                        <a href="{{ route('student.lessons.show', ['id' => 6]) }}" class="scd-lesson-row scd-current-row">
                             <div class="scd-lesson-number">06</div>
                             <div class="scd-lesson-info">
                                 <h3>Lesson 6: Cell Division</h3>
@@ -152,7 +155,7 @@
                             <span class="scd-status scd-upcoming">Pending</span>
                         </div>
 
-                        <a href="{{ route('student.quizzes.show') }}" class="scd-task-row scd-clickable-task">
+                       <a href="{{ url('/student/quizzes/biology-quiz-4') }}" class="scd-task-row scd-clickable-task">
                             <div class="scd-task-info">
                                 <h3>Quiz 4</h3>
                                 <p>Not started</p>

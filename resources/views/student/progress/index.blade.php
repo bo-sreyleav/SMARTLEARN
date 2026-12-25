@@ -17,19 +17,26 @@
 
         <div class="sd-logo">SmartLearn</div>
 
-        <nav class="sd-nav">
-            <a href="{{ url('/student/dashboard') }}">Dashboard</a>
-            <a href="{{ route('student.courses.index') }}">Courses</a>
-            <a href="#">Lessons</a>
-            <a href="#">Quizzes</a>
-            <a href="{{ route('student.progress.index') }}" class="active">Progress</a>
-            <a href="#">Pending Assignments</a>
-        </nav>
+
+            <nav class="sd-nav">
+                <a href="{{ route('student.dashboard') }}">Dashboard</a>
+
+                <a href="{{ route('student.courses.index') }}">Courses</a>
+
+                <a href="{{ route('student.lessons.index') }}">Lessons</a>
+
+                <a href="{{ route('student.quizzes.index') }}">Quizzes</a>
+
+                <a href="{{ route('student.assignments.index') }}">Assignments</a>
+
+                <a href="{{ route('student.progress.index') }}" class="active">Progress</a>
+            </nav>
+
 
         <div class="sd-sidebar-bottom">
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit" class="sd-logout">Logout</button>
+               <button type="submit" class="sa-logout">Logout</button>
             </form>
         </div>
 

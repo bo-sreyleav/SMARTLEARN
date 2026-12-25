@@ -17,19 +17,12 @@
     <!-- SIDEBAR -->
     <aside class="sd-sidebar">
         <div class="sd-logo">SmartLearn</div>
-       
-        <div class="sq-student-profile">
-            <div class="sq-avatar">
-                {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
-            </div>
-            <strong>{{ auth()->user()->name }}</strong>
-        </div>
 
         <nav class="sd-nav">
             <a href="{{ route('student.dashboard') }}">Dashboard</a>
             <a href="{{ route('student.courses.index') }}">Courses</a>
-            <a href="{{ route('student.lessons.show') }}">Lessons</a>
-            <a href="{{ route('student.quizzes.show') }}" class="active">Quizzes</a>
+            <a href="{{ route('student.lessons.index') }}">Lessons</a>
+            <a href="{{ route('student.quizzes.index') }}" class="active">Quizzes</a>
             <a href="#">Assignments</a>
             <a href="{{ route('student.progress.index') }}">Progress</a>
         </nav>
