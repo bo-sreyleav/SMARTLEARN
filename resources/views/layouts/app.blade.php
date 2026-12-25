@@ -6,7 +6,13 @@
 
     <title>@yield('title', 'SMARTLEARN')</title>
 
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+@vite([
+    'resources/css/app.css',
+    'resources/css/teacher-dashboard.css',
+    'resources/css/teacher-courses.css',
+    'resources/js/app.js',
+    'resources/js/teacher-lessons.js'
+])
 </head>
 <body>
 

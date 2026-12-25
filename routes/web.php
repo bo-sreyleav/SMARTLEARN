@@ -165,4 +165,87 @@ Route::middleware(['auth', 'teacher'])->group(function () {
     Route::put('/teacher/courses/{id}', [CourseController::class, 'update'])
         ->name('teacher.courses.update');
 
+    Route::get('/teacher/lessons', function () {
+    return view('teacher.lessons.index');
+        })->name('teacher.lessons.index');
+
+   Route::get('/teacher/lessons/create', function () {
+    $courses = \App\Models\Course::where('teacher_id', auth()->id())
+        ->latest()
+        ->get();
+
+    return view('teacher.lessons.create', compact('courses'));
+})->name('teacher.lessons.create');
+
+
+    Route::get('/teacher/ai-assist', function () {
+    return view('teacher.ai-assist.index');
+})->name('teacher.ai-assist.index');
+
+    Route::get('/teacher/students', function () {
+    return view('teacher.students.index');
+})->name('teacher.students.index');
+
+    Route::get('/teacher/quizzes', function () {
+    return view('teacher.quizzes.index');
+})->name('teacher.quizzes.index');
+
+    Route::get('/teacher/quizzes/create', function () {
+    return view('teacher.quizzes.create');
+})->name('teacher.quizzes.create');
+
+    Route::get('/teacher/quizzes/{id}/edit', function ($id) {
+    return view('teacher.quizzes.edit');
+})->name('teacher.quizzes.edit');
+
+    Route::get('/teacher/quizzes/{id}', function ($id) {
+    return view('teacher.quizzes.show');
+})->name('teacher.quizzes.show');
+
+    Route::get('/teacher/assignments', function () {
+    return view('teacher.assignments.index');
+})->name('teacher.assignments.index');
+
+    Route::get('/teacher/assignments/create', function () {
+    return view('teacher.assignments.create');
+})->name('teacher.assignments.create');
+
+    // View Assignment
+Route::get('/teacher/assignments/{id}', function ($id) {
+    return view('teacher.assignments.show');
+})->name('teacher.assignments.show');
+
+// Edit Assignment
+Route::get('/teacher/assignments/{id}/edit', function ($id) {
+    return view('teacher.assignments.edit');
+})->name('teacher.assignments.edit');
+
+    Route::get('/teacher/assignments/review/{id}', function ($id) {
+    return view('teacher.assignments.review');
+})->name('teacher.assignments.review');
+
+    Route::get('/teacher/lessons/{id}/edit', function ($id) {
+    return view('teacher.lessons.edit');
+})->name('teacher.lessons.edit');
+
+// Manage lessons for a specific course
+Route::get('/teacher/courses/{id}/lessons', function ($id) {
+
+    $course = \App\Models\Course::where('teacher_id', auth()->id())
+        ->findOrFail($id);
+
+    return view('teacher.lessons.course', compact('course'));
+
+})->name('teacher.courses.lessons');
+
+
+
+
+
+
+
+
+
+
+
 });
